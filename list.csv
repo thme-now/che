@@ -1,0 +1,6 @@
+# Example CSV - put your actual numbers here. Comments starting with # will be ignored by human readers but removed by parsing since lines starting with '#' will be treated as non-empty; you can remove the comment line in real file.
+12
+67890
+000111222
+ABC-001
+987654321
