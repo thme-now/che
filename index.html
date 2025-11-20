@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>QR Proof Check</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Roboto, "Helvetica Neue", Arial; margin:0; padding:0; display:flex; min-height:100vh; align-items:center; justify-content:center; background:#f3f4f6; }
+    .container { width:100%; max-width:540px; padding:24px; box-sizing:border-box; text-align:center; }
+    .card { background:white; border-radius:12px; padding:28px; box-shadow:0 8px 20px rgba(0,0,0,0.08); }
+    h1 { margin:0 0 8px; font-size:20px; }
+    p.lead { margin:0 0 20px; color:#374151; }
+    .status { font-size:28px; font-weight:700; padding:20px; border-radius:10px; margin:18px 0; color:white; display:inline-block; min-width:180px; }
+    .status.valid { background: #16a34a; }
+    .status.invalid { background: #ef4444; }
+    .controls { margin-top:12px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+    input[type="text"] { padding:12px 14px; font-size:16px; border-radius:8px; border:1px solid #d1d5db; width:240px; box-sizing:border-box; }
+    button { padding:12px 14px; font-size:16px; border-radius:8px; border:0; cursor:pointer; }
+    button.primary { background:#2563eb; color:white; }
+    button.ghost { background:#f3f4f6; }
+    .small { font-size:13px; color:#6b7280; margin-top:10px; }
+    .spinner { width:18px; height:18px; border:2px solid rgba(255,255,255,0.4); border-top-color:rgba(255,255,255,0.9); border-radius:50%; display:inline-block; animation:spin 1s linear infinite; vertical-align:middle; margin-left:8px; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    .error { color:#b91c1c; margin-top:10px; }
+    footer { margin-top:14px; font-size:12px; color:#9ca3af; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>Proof Check</h1>
+      <p class="lead">Scan the QR code. This page checks the scanned number against a CSV list and shows whether it is valid.</p>
+
+      <div id="resultArea" aria-live="polite">
+        <div id="initial" style="margin-top:8px;">
+          <input id="manualInput" type="text" placeholder="Enter code / scan result" inputmode="numeric" />
+          <div class="controls">
+            <button id="checkBtn" class="primary">Check</button>
+            <button id="refreshBtn" class="ghost">Reload CSV</button>
+          </div>
+          <div class="small">Or open this page with ?id=THE_NUMBER (e.g., /index.html?id=12345)</div>
+        </div>
+      </div>
+
+      <div id="error" class="error" style="display:none;"></div>
+      <footer>Data source: <code>list.csv</code></footer>
+    </div>
+  </div>
+
+  <script src="check.js"></script>
+</body>
+</html>
